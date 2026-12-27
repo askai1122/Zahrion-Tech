@@ -6,9 +6,9 @@
 export const staticMeta = {
   home: {
     en: {
-      title: 'ZahrionTech – Software Development for USA, UK & EU',
-      description: 'ZahrionTech builds custom websites, mobile apps, and software for businesses in the USA, UK, Germany, and Europe.',
-      ogTitle: 'ZahrionTech – Software Development for USA, UK & EU',
+      title: 'Custom Software, Web & Mobile App Development | ZahrionTech',
+      description: 'ZahrionTech builds custom software, web apps, mobile apps, AI agents and SaaS for businesses in the USA, UK and Europe. Fixed-price options. Free first call.',
+      ogTitle: 'Custom Software, Web & Mobile App Development | ZahrionTech',
       ogDescription: 'Custom web, mobile, and software development for businesses across the USA, UK, Germany, and Europe.',
     },
     de: {
@@ -20,9 +20,9 @@ export const staticMeta = {
   },
   about: {
     en: {
-      title: 'About Us – ZahrionTech',
-      description: 'Learn about ZahrionTech — our mission, team, and the values that drive every product we build for clients across the USA, UK, Germany, and Europe.',
-      ogTitle: 'About Us – ZahrionTech',
+      title: 'About ZahrionTech – Software Development Company',
+      description: 'Meet ZahrionTech, a software development company building custom web, mobile and AI products for clients in the USA, UK, Germany and Europe. Our mission and values.',
+      ogTitle: 'About ZahrionTech – Software Development Company',
       ogDescription: 'Learn about ZahrionTech — our mission, team, and the values that drive every product we build for clients across the USA, UK, Germany, and Europe.',
     },
     de: {
@@ -34,9 +34,9 @@ export const staticMeta = {
   },
   services: {
     en: {
-      title: 'Services – ZahrionTech',
-      description: "Explore ZahrionTech's services for clients in the USA, UK, Germany, and Europe: web, mobile, and desktop development, and more.",
-      ogTitle: 'Services – ZahrionTech',
+      title: 'Software Development Services: Web, Mobile, AI & Custom',
+      description: 'Web, mobile, Flutter, desktop, AI agent, ecommerce, MVP and API development plus UI/UX and dedicated teams for businesses in the USA, UK and Europe.',
+      ogTitle: 'Software Development Services: Web, Mobile, AI & Custom',
       ogDescription: 'Web development, mobile apps, desktop software, and more — for clients in the USA, UK, Germany, and Europe.',
     },
     de: {
@@ -48,9 +48,9 @@ export const staticMeta = {
   },
   portfolio: {
     en: {
-      title: 'Portfolio – ZahrionTech',
-      description: "Browse ZahrionTech's portfolio of web apps, mobile apps, desktop software and social media campaigns.",
-      ogTitle: 'Portfolio – ZahrionTech',
+      title: 'Portfolio: Web, Mobile & Desktop Software Projects | ZahrionTech',
+      description: "Browse ZahrionTech's portfolio of web apps, mobile apps, desktop software and social media campaigns built for startups and established businesses.",
+      ogTitle: 'Portfolio: Web, Mobile & Desktop Software Projects | ZahrionTech',
       ogDescription: "Browse ZahrionTech's portfolio of web apps, mobile apps, desktop software and social media campaigns.",
     },
     de: {
@@ -62,9 +62,9 @@ export const staticMeta = {
   },
   contact: {
     en: {
-      title: 'Contact Us – ZahrionTech',
+      title: 'Contact ZahrionTech – Free Software Project Consultation',
       description: "Get in touch with ZahrionTech. Serving clients across the USA, UK, Germany, and Europe. Tell us about your project and we'll respond within 24 hours.",
-      ogTitle: 'Contact Us – ZahrionTech',
+      ogTitle: 'Contact ZahrionTech – Free Software Project Consultation',
       ogDescription: 'Get in touch with ZahrionTech. Serving clients across the USA, UK, Germany, and Europe.',
     },
     de: {
@@ -76,9 +76,9 @@ export const staticMeta = {
   },
   blog: {
     en: {
-      title: 'Blog – ZahrionTech',
-      description: 'Practical breakdowns on custom software, CMS, POS systems, and billing software — costs, trade-offs, and when off-the-shelf stops working.',
-      ogTitle: 'Blog – ZahrionTech',
+      title: 'Software Development Blog: Guides, Costs & Tech Choices',
+      description: 'Practical guides on software costs, MVPs, AI agents, Flutter vs React Native, outsourcing, GDPR and accessibility from the ZahrionTech engineering team.',
+      ogTitle: 'Software Development Blog: Guides, Costs & Tech Choices',
       ogDescription: 'Practical breakdowns on custom software, CMS, POS systems, and billing software.',
     },
     de: {

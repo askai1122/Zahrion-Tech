@@ -1,3 +1,4 @@
+import { servicesEnMore } from './servicePagesEnMore.js'
 // English content for the NEW English service pages. The other English service pages
 // (web, mobile, Node.js, software, POS, CMS, billing, vet) already exist as their own components
 // and are left untouched. Same rule as the German content: no invented numbers or clients.
@@ -286,3 +287,5 @@ export const servicesEn = {
     related: ['custom', 'crm', 'saas', 'node'],
   },
 }
+
+Object.assign(servicesEn, servicesEnMore)

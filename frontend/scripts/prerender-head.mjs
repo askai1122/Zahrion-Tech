@@ -1,11 +1,13 @@
-// Post-build: writes one static HTML file per indexable URL with the correct <title>, description,
-// canonical, hreflang, Open Graph, JSON-LD and a <noscript> text version of the page.
-// Why: the site is a client-side React SPA. Without this, every URL would ship the same English
-// homepage <head> to crawlers that do not execute JavaScript, and hreflang could not be read reliably.
-// React still renders the full interactive page on top (createRoot replaces #root's children).
+// Post-build static site generation: writes one static HTML file per indexable URL with the correct <title>,
+// description, canonical, hreflang, Open Graph, JSON-LD AND the full server-rendered page body.
+// Why: Google indexes the HTML it receives first and renders JavaScript later (if at all, for low-authority sites).
+// With the real content already in the HTML, every page can be indexed on the first crawl.
+// The browser bundle then hydrates this markup (hydrateRoot in src/main.jsx) so the page stays interactive.
+// Requires the SSR bundle: `vite build --ssr src/entry-server.jsx --outDir .ssr-build` (done by `postbuild`).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { buildPages } from '../src/i18n/pageIndex.js'
 import { organizationSchema } from '../src/i18n/schema.js'
 import { SITE } from '../src/i18n/routes.js'
@@ -14,6 +16,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const templatePath = join(dist, 'index.html')
 if (!existsSync(templatePath)) { console.error('[prerender] dist/index.html missing – run vite build first'); process.exit(1) }
+
+const ssrEntry = join(root, '.ssr-build', 'entry-server.js')
+if (!existsSync(ssrEntry)) { console.error('[prerender] .ssr-build/entry-server.js missing – run `vite build --ssr src/entry-server.jsx --outDir .ssr-build` first'); process.exit(1) }
+const { render } = await import(pathToFileURL(ssrEntry).href)
 
 const template = readFileSync(templatePath, 'utf8')
 const START = '<!--SEO_HEAD_START-->'
@@ -29,7 +35,9 @@ const IMG = `${SITE}/zahriontech-logo.png`
 const ownHelmet = p => p.lang === 'en' && (p.type === 'location' || (p.type === 'service' && !p.features))
 
 function headFor(p) {
-  const rh = ownHelmet(p) ? '' : ' data-rh="true"'
+  // Every tag is marked data-rh so react-helmet-async REPLACES it at runtime instead of appending a second copy
+  // (unmarked static tags produced duplicate canonical/description tags on the legacy English pages).
+  const rh = ' data-rh="true"'
   const de = p.lang === 'de'
   const L = []
   L.push(`  <title>${esc(p.title)}</title>`)
@@ -42,7 +50,7 @@ function headFor(p) {
   L.push(`  <meta property="og:title" content="${esc(p.ogTitle || p.title)}"${rh} />`)
   L.push(`  <meta property="og:description" content="${esc(p.ogDescription || p.description)}"${rh} />`)
   L.push(`  <meta property="og:image" content="${IMG}"${rh} />`)
-  if (!ownHelmet(p)) L.push(`  <meta property="og:image:alt" content="ZahrionTech Logo"${rh} />`)
+  L.push(`  <meta property="og:image:alt" content="ZahrionTech Logo"${rh} />`)
   L.push(`  <meta property="og:locale" content="${de ? 'de_DE' : 'en_US'}"${rh} />`)
   L.push(`  <meta property="og:locale:alternate" content="${de ? 'en_US' : 'de_DE'}" />`)
   L.push(`  <meta name="twitter:card" content="summary_large_image"${rh} />`)
@@ -54,21 +62,16 @@ function headFor(p) {
   return L.join('\n')
 }
 
-function noscriptFor(p) {
-  const parts = [`<h1>${esc(p.h1 || p.title)}</h1>`]
-  if (p.intro) parts.push(`<p>${esc(p.intro)}</p>`)
-  if (p.features) parts.push(`<ul>${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>`)
-  if (p.body) parts.push(p.body.map(b => (b.h ? `<h2>${esc(b.h)}</h2>` : `<p>${esc(b.p)}</p>`)).join(''))
-  if (p.faqs) parts.push(p.faqs.map(f => `<h2>${esc(f.q)}</h2><p>${esc(f.a)}</p>`).join(''))
-  if (p.links && p.links.length) parts.push(`<nav>${p.links.map(l => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join(' | ')}</nav>`)
-  return `<div id="root"><noscript>${parts.join('')}</noscript></div>`
+// Full server-rendered markup. No whitespace inside #root, otherwise hydration sees a mismatch.
+function bodyFor(p) {
+  return `<div id="root">${render(p.path)}</div>`
 }
 
 let count = 0
 for (const p of buildPages()) {
   let html = template.replace(new RegExp(`${START}[\\s\\S]*?${END}`), `${START}\n${headFor(p)}\n  ${END}`)
   html = html.replace('<html lang="en">', `<html lang="${p.lang}">`)
-  html = html.replace('<div id="root"></div>', noscriptFor(p))
+  html = html.replace('<div id="root"></div>', () => bodyFor(p))
   // flat files + cleanUrls: /de/softwareentwicklung -> dist/de/softwareentwicklung.html ; "/" -> dist/index.html
   const file = p.path === '/' ? join(dist, 'index.html') : join(dist, `${p.path.slice(1)}.html`)
   mkdirSync(dirname(file), { recursive: true })

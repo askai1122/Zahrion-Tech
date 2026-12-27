@@ -26,7 +26,7 @@ export function organizationSchema(lang) {
     ],
     serviceType: de
       ? ['Softwareentwicklung', 'Individuelle Softwareentwicklung', 'Webentwicklung', 'Mobile App Entwicklung', 'CRM-Entwicklung', 'ERP-Entwicklung', 'POS-Software', 'SaaS-Entwicklung', 'Node.js Entwicklung']
-      : ['Web Development', 'Mobile App Development', 'Desktop App Development', 'Node.js Backend Development', 'Social Media Management', 'Bug Fixing & Maintenance'],
+      : ['Custom Software Development', 'Web Development', 'Mobile App Development', 'Flutter App Development', 'Desktop App Development', 'AI Agent Development', 'MVP Development', 'Ecommerce Development', 'UI/UX Design', 'API Development & Integration', 'Dedicated Development Team', 'Node.js Backend Development', 'Software Maintenance & Support'],
     sameAs: [
       'https://www.instagram.com/zahriontech/',
       'https://www.linkedin.com/company/116019231',

@@ -2,6 +2,8 @@
 import { posts as legacyPosts } from './blogData.js'
 import { blogArticles } from './blogArticles.js'
 import { blogAi } from './blogAi.js'
+import { blogGrowthA } from './blogGrowthA.js'
+import { blogGrowthB } from './blogGrowthB.js'
 
 const legacyLinks = {
   'custom-pos-software-cost-2026': ['pos', 'custom', 'erp'],
@@ -12,6 +14,8 @@ const all = [
   ...legacyPosts.map(p => ({ ...p, lang: 'en', pair: null, links: legacyLinks[p.slug] || [] })),
   ...blogArticles,
   ...blogAi,
+  ...blogGrowthA,
+  ...blogGrowthB,
 ]
 
 export const allPosts = all

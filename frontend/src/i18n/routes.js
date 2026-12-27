@@ -36,6 +36,15 @@ export const servicePaths = {
   billing:  { en: '/billing-software-development',       de: '/de/abrechnungssoftware',        legacy: true },
   vet:      { en: '/veterinary-clinic-app-development',  de: '/de/tierarzt-app-entwicklung',   legacy: true },
   aicall:   { en: '/ai-calling-agent',                   de: '/de/ki-telefonagent' },
+  ai:          { en: '/ai-agent-development',             de: '/de/ki-agenten-entwicklung' },
+  mvp:         { en: '/mvp-development',                  de: '/de/mvp-entwicklung' },
+  ecommerce:   { en: '/ecommerce-development',            de: '/de/e-commerce-entwicklung' },
+  uiux:        { en: '/ui-ux-design-services',            de: '/de/ui-ux-design' },
+  flutter:     { en: '/flutter-app-development',          de: '/de/flutter-entwicklung' },
+  team:        { en: '/dedicated-development-team',       de: '/de/dediziertes-entwicklungsteam' },
+  api:         { en: '/api-development-integration',      de: '/de/api-entwicklung' },
+  maintenance: { en: '/software-maintenance-support',     de: '/de/software-wartung' },
+  desktop:     { en: '/desktop-app-development',          de: '/de/desktop-app-entwicklung' },
 }
 
 // English-only pages (US/Canada location landing pages). No German equivalent.
@@ -44,6 +53,9 @@ export const englishOnlyPaths = [
   '/custom-software-development-edmonton',
   '/it-outsourcing-hartford',
   '/pos-software-systems-chicago',
+  '/software-development-company-usa',
+  '/software-development-company-uk',
+  '/software-development-company-europe',
   '/privacy-policy',
 ]
 

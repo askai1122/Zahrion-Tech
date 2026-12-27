@@ -11,6 +11,8 @@ import { servicePaths, staticPages, absolute } from '../i18n/routes'
 import { servicesDe } from '../data/servicePagesDe'
 import { servicesEn } from '../data/servicePagesEn'
 import { aiHubLinks } from '../data/aiCallingContent'
+import { allPosts } from '../data/blogAll'
+import { blogPath } from '../i18n/routes'
 
 // Data-driven service page. Section markup/classes are copied from the existing service pages
 // (HireSoftwareDeveloper etc.) so it looks identical to the rest of the site.
@@ -22,6 +24,7 @@ export default function ServicePage({ serviceKey }) {
   const canonical = absolute(path)
   const Icon = icons[data.icon] || icons.Code
   const contact = staticPages.contact[lang]
+  const articles = allPosts.filter(p => p.lang === lang && (p.links || []).includes(serviceKey)).slice(0, 6)
 
   return (
     <PageWrapper>
@@ -167,6 +170,25 @@ export default function ServicePage({ serviceKey }) {
           <FAQAccordion items={data.faqs} />
         </div>
       </section>
+
+      {/* Related articles (internal linking from service to blog) */}
+      {articles.length > 0 && (
+        <section className="py-20 dark:bg-slate-900/50 bg-slate-100/50">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <SectionHeading {...t.articlesHeading} />
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {articles.map(a => (
+                <li key={a.slug}>
+                  <Link to={blogPath(lang, a.slug)} className="block glass rounded-xl px-5 py-4 dark:text-slate-200 text-slate-800 text-sm font-medium hover:text-brand-400 transition-colors">
+                    {a.title}
+                    <span className="block text-xs font-normal dark:text-slate-500 text-slate-500 mt-1">{a.readTime}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Related services (internal linking) */}
       <section className="py-20">

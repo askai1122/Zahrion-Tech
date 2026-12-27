@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom'
-import { Facebook, Instagram, Linkedin, Mail } from 'lucide-react'
+import { Instagram, Linkedin, Mail } from 'lucide-react'
 import { useLang, resolveHref } from '../hooks/useLang'
 import { staticPages } from '../i18n/routes'
 
 const socialLinks = [
-  { icon: Facebook, href: '#' },
   { icon: Instagram, href: 'https://www.instagram.com/zahriontech/' },
   { icon: Linkedin, href: 'https://www.linkedin.com/company/116019231' },
   { icon: Mail, href: 'mailto:hello@zahriontech.com' },
@@ -56,7 +55,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t dark:border-white/5 border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="dark:text-slate-500 text-slate-500 text-sm">
+          <p className="dark:text-slate-500 text-slate-500 text-sm" suppressHydrationWarning>
             © {new Date().getFullYear()} ZahrionTech. {f.rights}
           </p>
         </div>

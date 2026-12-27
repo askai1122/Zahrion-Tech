@@ -1,23 +1,12 @@
-import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { HelmetProvider } from 'react-helmet-async'
-import { Toaster } from 'react-hot-toast'
-import App from './App'
-import { ThemeProvider } from './context/ThemeContext'
+import AppRoot from './AppRoot'
 import './index.css'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <HelmetProvider>
-      <BrowserRouter>
-        <ThemeProvider>
-          <App />
-          <Toaster position="bottom-right" toastOptions={{
-            style: { background: '#0f172a', color: '#e2e8f0', border: '1px solid #1e293b' }
-          }} />
-        </ThemeProvider>
-      </BrowserRouter>
-    </HelmetProvider>
-  </React.StrictMode>
-)
+const container = document.getElementById('root')
+const tree = <AppRoot router={BrowserRouter} />
+
+// Production pages ship fully rendered HTML (see scripts/prerender-head.mjs): hydrate it.
+// In `vite dev` the root is empty, so fall back to a normal client render.
+if (container.hasChildNodes()) ReactDOM.hydrateRoot(container, tree)
+else ReactDOM.createRoot(container).render(tree)

@@ -69,6 +69,9 @@ export default function App() {
             <Route path="/custom-software-development-edmonton" element={<LocationServicePage />} />
             <Route path="/it-outsourcing-hartford" element={<LocationServicePage />} />
             <Route path="/pos-software-systems-chicago" element={<LocationServicePage />} />
+            <Route path="/software-development-company-usa" element={<LocationServicePage />} />
+            <Route path="/software-development-company-uk" element={<LocationServicePage />} />
+            <Route path="/software-development-company-europe" element={<LocationServicePage />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
 

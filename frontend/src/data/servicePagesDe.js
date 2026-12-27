@@ -1,3 +1,4 @@
+import { servicesDeMore } from './servicePagesDeMore.js'
 // German service page content. Written natively for a German B2B audience (not literal translations).
 // Only claims already made on the existing site (free initial call, fixed-price/milestone billing,
 // full code ownership, remote delivery, overlapping call hours) are used. No invented numbers, clients or prices.
@@ -614,3 +615,5 @@ export const servicesDe = {
     related: ['custom', 'crm', 'saas', 'node'],
   },
 }
+
+Object.assign(servicesDe, servicesDeMore)

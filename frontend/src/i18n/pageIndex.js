@@ -13,6 +13,13 @@ import { AI_DATE } from '../data/aiCities.js'
 import { organizationSchema, websiteSchema, serviceSchema, faqSchema, articleSchema, breadcrumbSchema } from './schema.js'
 
 const NEW_PAGE_DATE = '2026-10-06'
+const TODAY = '2026-12-27'
+
+// blog posts that link to a service (rendered on the service page as "Related articles")
+const articleLinks = (key, lang) => allPosts
+  .filter(p => p.lang === lang && (p.links || []).includes(key))
+  .slice(0, 6)
+  .map(p => ({ href: blogPath(lang, p.slug), label: p.title }))
 
 const staticH1 = {
   home: { en: 'We Build Digital Products That Scale', de: 'Individuelle Softwareentwicklung für Unternehmen' },
@@ -79,8 +86,9 @@ export function buildPages() {
       schema: [
         serviceSchema({ name: d.badge, description: d.meta.description, url: absolute(paths.de), lang: 'de' }),
         faqSchema(d.faqs),
+        breadcrumbSchema([{ name: 'Start', path: '/de' }, { name: 'Leistungen', path: staticPages.services.de }, { name: ui.de.serviceLabels[key], path: paths.de }]),
       ],
-      links: d.related.map(r => ({ href: servicePaths[r].de, label: ui.de.serviceLabels[r] })).concat(navLinks('de').slice(0, 6), key === 'aicall' ? aiHubLinks('de') : []),
+      links: d.related.map(r => ({ href: servicePaths[r].de, label: ui.de.serviceLabels[r] })).concat(navLinks('de').slice(0, 6), key === 'aicall' ? aiHubLinks('de') : [], articleLinks(key, 'de')),
     })
     // English
     if (paths.legacy) {
@@ -99,8 +107,9 @@ export function buildPages() {
         schema: [
           serviceSchema({ name: e.badge, description: e.meta.description, url: absolute(paths.en), lang: 'en' }),
           faqSchema(e.faqs),
+          breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: staticPages.services.en }, { name: ui.en.serviceLabels[key], path: paths.en }]),
         ],
-        links: e.related.map(r => ({ href: servicePaths[r].en, label: ui.en.serviceLabels[r] })).concat(navLinks('en').slice(0, 6), key === 'aicall' ? aiHubLinks('en') : []),
+        links: e.related.map(r => ({ href: servicePaths[r].en, label: ui.en.serviceLabels[r] })).concat(navLinks('en').slice(0, 6), key === 'aicall' ? aiHubLinks('en') : [], articleLinks(key, 'en')),
       })
     }
   }
@@ -119,14 +128,23 @@ export function buildPages() {
   // ── English-only location pages ──
   for (const loc of locationPages) {
     const { cityName, region, serviceLabel, headline, intro, included, faqs } = loc
+    const title = loc.metaTitle || `${serviceLabel} in ${cityName}, ${region} – ZahrionTech`
+    const related = [
+      ...(loc.relatedServices || []).map(k => ({ href: servicePaths[k].en, label: ui.en.serviceLabels[k] })),
+      ...(loc.extraLinks || []),
+    ]
     pages.push({
       path: '/' + loc.slug, lang: 'en', type: 'location', key: loc.slug,
-      title: `${serviceLabel} in ${cityName}, ${region} – ZahrionTech`,
-      description: `ZahrionTech provides ${serviceLabel.toLowerCase()} for businesses in ${cityName}, ${region} — custom-built software, transparent pricing, full code ownership.`,
-      ogTitle: `${serviceLabel} in ${cityName}, ${region} – ZahrionTech`,
-      ogDescription: `Custom software development for businesses in ${cityName}, ${region}.`,
+      title,
+      description: loc.metaDescription || `ZahrionTech provides ${serviceLabel.toLowerCase()} for businesses in ${cityName}, ${region} — custom-built software, transparent pricing, full code ownership.`,
+      ogTitle: title,
+      ogDescription: loc.ogDescription || `Custom software development for businesses in ${cityName}, ${region}.`,
       h1: `${headline.pre} ${headline.highlight}`, intro, features: included, faqs,
-      priority: 0.8, changefreq: 'monthly', schema: [], links: navLinks('en').slice(0, 6),
+      body: (loc.sections || []).flatMap(x => [{ h: x.h }, { p: x.p }]),
+      lastmod: loc.country ? TODAY : undefined,
+      priority: loc.country ? 0.9 : 0.8, changefreq: 'monthly',
+      schema: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: title.replace(/ – ZahrionTech$/, ''), path: '/' + loc.slug }])],
+      links: related.concat(navLinks('en').slice(0, 6)),
     })
   }
 
@@ -164,7 +182,14 @@ export function buildPages() {
       h1: p.title, intro: p.description,
       body: p.body,
       lastmod: p.date, priority: 0.6, changefreq: 'monthly',
-      schema: [articleSchema({ title: p.title, description: p.description, date: p.date, url: absolute(path), lang: p.lang })],
+      schema: [
+        articleSchema({ title: p.title, description: p.description, date: p.date, url: absolute(path), lang: p.lang }),
+        breadcrumbSchema([
+          { name: p.lang === 'de' ? 'Start' : 'Home', path: p.lang === 'de' ? '/de' : '/' },
+          { name: 'Blog', path: staticPages.blog[p.lang] },
+          { name: p.title, path },
+        ]),
+      ],
       links: (p.links || []).map(r => ({ href: servicePaths[r][p.lang], label: ui[p.lang].serviceLabels[r] })),
     })
   }

@@ -158,6 +158,51 @@
       "permanent": true
     },
     {
+      "source": "/de/ai-agent-development",
+      "destination": "/de/ki-agenten-entwicklung",
+      "permanent": true
+    },
+    {
+      "source": "/de/mvp-development",
+      "destination": "/de/mvp-entwicklung",
+      "permanent": true
+    },
+    {
+      "source": "/de/ecommerce-development",
+      "destination": "/de/e-commerce-entwicklung",
+      "permanent": true
+    },
+    {
+      "source": "/de/ui-ux-design-services",
+      "destination": "/de/ui-ux-design",
+      "permanent": true
+    },
+    {
+      "source": "/de/flutter-app-development",
+      "destination": "/de/flutter-entwicklung",
+      "permanent": true
+    },
+    {
+      "source": "/de/dedicated-development-team",
+      "destination": "/de/dediziertes-entwicklungsteam",
+      "permanent": true
+    },
+    {
+      "source": "/de/api-development-integration",
+      "destination": "/de/api-entwicklung",
+      "permanent": true
+    },
+    {
+      "source": "/de/software-maintenance-support",
+      "destination": "/de/software-wartung",
+      "permanent": true
+    },
+    {
+      "source": "/de/desktop-app-development",
+      "destination": "/de/desktop-app-entwicklung",
+      "permanent": true
+    },
+    {
       "source": "/de/about",
       "destination": "/de/ueber-uns",
       "permanent": true

@@ -53,7 +53,8 @@ for (const p of pages) {
   if (canon && canon !== expected) err(`${p.path}: canonical is ${canon}, expected ${expected}`)
   if (canon && (/\/\/www\./.test(canon) || (canon.length > SITE.length + 1 && canon.endsWith('/')))) err(`${p.path}: canonical has www or trailing slash: ${canon}`)
   if (!new RegExp(`<html lang="${p.lang}"`).test(html)) err(`${p.path}: <html lang> is not "${p.lang}"`)
-  if (!/<h1>[^<]+<\/h1>/.test(html)) err(`${p.path}: no <h1> in the prerendered HTML`)
+  const h1s = (html.match(/<h1[\s>]/g) || []).length
+  if (h1s !== 1) err(`${p.path}: expected exactly 1 <h1> in the prerendered HTML, found ${h1s}`)
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(m[1]) } catch { err(`${p.path}: invalid JSON-LD`) }
   }
@@ -62,15 +63,17 @@ for (const p of pages) {
   if (canon) { if (canons.has(canon)) err(`duplicate canonical ${canon} on ${p.path} and ${canons.get(canon)}`); canons.set(canon, p.path) }
   if (title && title.length > 70) warn(`${p.path}: title is ${title.length} chars (may be truncated)`)
   if (desc && (desc.length > 170 || desc.length < 70)) warn(`${p.path}: description is ${desc.length} chars`)
-  const root_ = html.match(/<div id="root"><noscript>([\s\S]*?)<\/noscript><\/div>/)
+  const root_ = html.match(/<div id="root">([\s\S]*)<\/div>\s*<\/body>/)
   const text = root_ ? strip(root_[1]) : ''
   texts[p.path] = text
   const words = text.split(' ').filter(Boolean).length
-  const legacy = p.type === 'home' || p.type === 'page' || (p.type === 'service' && !p.features)
-  if (words < 120) (legacy ? warn : err)(`${p.path}: only ${words} words in prerendered HTML (thin page)`)
+  if (words < 250) (p.type === 'page' || p.type === 'home' ? warn : err)(`${p.path}: only ${words} words in prerendered HTML (thin page)`)
+  if (!root_ || words < 20) err(`${p.path}: page body was not server-rendered (empty #root)`)
   // internal links inside the prerendered HTML must resolve
-  for (const m of html.matchAll(/<a href="(\/[^"#?]*)"/g)) {
+  const bodyHtml = root_ ? root_[1] : ''
+  for (const m of bodyHtml.matchAll(/<a [^>]*href="(\/[^"#?]*)"/g)) {
     const href = m[1].replace(/(.)\/$/, '$1')
+    if (/\.(png|jpg|jpeg|svg|webp|ico|xml|txt|pdf)$/i.test(href)) continue
     if (!byPath.has(href)) err(`${p.path}: prerendered link to missing page ${href}`)
   }
 }

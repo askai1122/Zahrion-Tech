@@ -50,7 +50,7 @@ export default function BlogPost() {
                 {post.title}
               </h1>
               <div className="flex items-center gap-4 text-xs dark:text-slate-500 text-slate-500 mb-10">
-                <span>{new Date(post.date).toLocaleDateString(bp.dateLocale, { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                <span>{new Date(post.date).toLocaleDateString(bp.dateLocale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</span>
                 <span className="flex items-center gap-1"><Clock size={12} /> {post.readTime}</span>
               </div>
 
@@ -58,6 +58,10 @@ export default function BlogPost() {
                 {post.body.map((block, i) =>
                   block.h ? (
                     <h2 key={i} className="font-display font-semibold text-xl dark:text-white text-slate-900 mt-4">{block.h}</h2>
+                  ) : block.ul ? (
+                    <ul key={i} className="list-disc pl-6 flex flex-col gap-2 dark:text-slate-400 text-slate-600 leading-relaxed">
+                      {block.ul.map((item, j) => <li key={j}>{item}</li>)}
+                    </ul>
                   ) : (
                     <p key={i} className="dark:text-slate-400 text-slate-600 leading-relaxed">{block.p}</p>
                   )
