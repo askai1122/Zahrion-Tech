@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ExternalLink, Github, ArrowRight } from 'lucide-react'
+import { ArrowRight, UtensilsCrossed } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import TiltCard from '../components/TiltCard'
 import PageWrapper from '../components/PageWrapper'
 import StaticSeo from '../components/StaticSeo'
 import { useLang, resolveHref } from '../hooks/useLang'
@@ -12,7 +13,7 @@ const projects = [
     tag: 'Web App',
     desc: 'A real-time financial analytics dashboard with interactive charts, budget tracking, and multi-account management.',
     tech: ['React', 'Node.js', 'SQLite', 'Chart.js'],
-    color: 'from-brand-500/25 to-cyan-500/15',
+    color: 'from-brand-500/40 to-cyan-500/25',
     accent: 'brand',
   },
   {
@@ -20,7 +21,7 @@ const projects = [
     tag: 'Mobile App',
     desc: 'A full-featured e-commerce app with cart, payments, order tracking and push notifications built with Flutter.',
     tech: ['Flutter', 'Firebase', 'Stripe', 'REST API'],
-    color: 'from-emerald-500/25 to-teal-500/15',
+    color: 'from-emerald-500/40 to-teal-500/25',
     accent: 'emerald',
   },
   {
@@ -28,7 +29,7 @@ const projects = [
     tag: 'Desktop App',
     desc: 'Cross-platform inventory management desktop app with barcode scanning, reports, and offline-first sync.',
     tech: ['Electron', 'React', 'SQLite', 'Node.js'],
-    color: 'from-orange-500/25 to-yellow-500/15',
+    color: 'from-orange-500/40 to-yellow-500/25',
     accent: 'orange',
   },
   {
@@ -36,7 +37,7 @@ const projects = [
     tag: 'Social Media',
     desc: 'Complete social media rebrand and management for a lifestyle brand — 3× engagement growth in 60 days.',
     tech: ['Instagram', 'TikTok', 'Canva Pro', 'Meta Ads'],
-    color: 'from-pink-500/25 to-rose-500/15',
+    color: 'from-pink-500/40 to-rose-500/25',
     accent: 'pink',
   },
   {
@@ -44,7 +45,7 @@ const projects = [
     tag: 'Web App',
     desc: 'Telemedicine web platform with video consultations, appointment booking, prescriptions, and patient records.',
     tech: ['Next.js', 'WebRTC', 'PostgreSQL', 'Tailwind'],
-    color: 'from-accent-500/25 to-pink-500/15',
+    color: 'from-accent-500/40 to-pink-500/25',
     accent: 'accent',
   },
   {
@@ -52,8 +53,72 @@ const projects = [
     tag: 'Mobile App',
     desc: 'Gig economy driver app with real-time GPS tracking, earnings dashboard, and delivery management.',
     tech: ['React Native', 'Google Maps', 'Socket.io', 'Node.js'],
-    color: 'from-cyan-500/25 to-brand-500/15',
+    color: 'from-cyan-500/40 to-brand-500/25',
     accent: 'cyan',
+  },
+
+  {
+    title: 'Saloon Grill & Bar',
+    tag: 'Website Design',
+    desc: 'Brand-led website design for a american saloon-style grill and bar: menu, gallery and booking-focused layout.',
+    tech: ['UI/UX', 'Responsive', 'Brand-led', 'Booking UX'],
+    color: 'from-amber-500/40 to-red-500/25',
+    accent: 'amber',
+    icon: 'utensils',
+  },
+  {
+    title: 'Fine Dining Estate',
+    tag: 'Website Design',
+    desc: 'Brand-led website design for a fine dining restaurant on a resort estate: menu, gallery and booking-focused layout.',
+    tech: ['UI/UX', 'Responsive', 'Brand-led', 'Booking UX'],
+    color: 'from-yellow-500/40 to-stone-500/25',
+    accent: 'yellow',
+    icon: 'utensils',
+  },
+  {
+    title: 'Alpine Vegetarian House',
+    tag: 'Website Design',
+    desc: 'Brand-led website design for a long-established vegetarian restaurant group: menu, gallery and booking-focused layout.',
+    tech: ['UI/UX', 'Responsive', 'Brand-led', 'Booking UX'],
+    color: 'from-green-500/40 to-lime-500/25',
+    accent: 'green',
+    icon: 'utensils',
+  },
+  {
+    title: 'Restobar & Lounge',
+    tag: 'Website Design',
+    desc: 'Brand-led website design for a modern restobar and lounge: menu, gallery and booking-focused layout.',
+    tech: ['UI/UX', 'Responsive', 'Brand-led', 'Booking UX'],
+    color: 'from-fuchsia-500/40 to-purple-500/25',
+    accent: 'fuchsia',
+    icon: 'utensils',
+  },
+  {
+    title: 'Nordic Tasting Kitchen',
+    tag: 'Website Design',
+    desc: 'Brand-led website design for a nordic tasting-menu restaurant: menu, gallery and booking-focused layout.',
+    tech: ['UI/UX', 'Responsive', 'Brand-led', 'Booking UX'],
+    color: 'from-sky-500/40 to-slate-500/25',
+    accent: 'sky',
+    icon: 'utensils',
+  },
+  {
+    title: 'Street Food Eatery',
+    tag: 'Website Design',
+    desc: 'Brand-led website design for a casual street-food eatery with several locations: menu, gallery and booking-focused layout.',
+    tech: ['UI/UX', 'Responsive', 'Brand-led', 'Booking UX'],
+    color: 'from-rose-500/40 to-orange-500/25',
+    accent: 'rose',
+    icon: 'utensils',
+  },
+  {
+    title: 'Heritage Café Collective',
+    tag: 'Website Design',
+    desc: 'Brand-led website design for a multi-location café and restaurant group: menu, gallery and booking-focused layout.',
+    tech: ['UI/UX', 'Responsive', 'Brand-led', 'Booking UX'],
+    color: 'from-orange-500/40 to-amber-500/25',
+    accent: 'orange',
+    icon: 'utensils',
   },
 ]
 
@@ -123,12 +188,13 @@ export default function Portfolio() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.4, delay: i * 0.05 }}
-                  whileHover={{ y: -6 }}
-                  className="group glass rounded-2xl overflow-hidden cursor-pointer"
+                  className="group"
                 >
+                  <TiltCard className="premium-card rounded-2xl overflow-hidden h-full">
                   {/* Card top */}
-                  <div className={`relative h-44 bg-gradient-to-br ${p.color} grid-pattern`}>
+                  <div className={`relative h-44 bg-gradient-to-br ${p.color} grid-pattern`} style={{ transformStyle: "preserve-3d" }}>
                     <div className="absolute inset-0 flex items-center justify-center">
+                      {p.icon === 'utensils' && <UtensilsCrossed size={30} className="absolute right-5 bottom-4 opacity-40 dark:text-white text-slate-700" />}
                       <span className="font-display font-black text-4xl dark:text-white/10 text-slate-900/10 select-none">
                         {p.title.split(' ')[0]}
                       </span>
@@ -137,14 +203,6 @@ export default function Portfolio() {
                       <span className="px-3 py-1 rounded-full text-xs font-mono dark:bg-white/10 bg-white/60 dark:text-white text-slate-700">
                         {catLabel(p.tag)}
                       </span>
-                    </div>
-                    <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button className="w-8 h-8 rounded-lg dark:bg-white/10 bg-white/60 flex items-center justify-center dark:text-white text-slate-700 hover:scale-110 transition-transform">
-                        <Github size={14} />
-                      </button>
-                      <button className="w-8 h-8 rounded-lg dark:bg-white/10 bg-white/60 flex items-center justify-center dark:text-white text-slate-700 hover:scale-110 transition-transform">
-                        <ExternalLink size={14} />
-                      </button>
                     </div>
                   </div>
 
@@ -160,6 +218,7 @@ export default function Portfolio() {
                       ))}
                     </div>
                   </div>
+                  </TiltCard>
                 </motion.div>
               ))}
             </AnimatePresence>

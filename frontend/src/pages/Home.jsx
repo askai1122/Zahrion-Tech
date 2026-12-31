@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import TiltCard from '../components/TiltCard'
 import { motion } from 'framer-motion'
 import { ArrowRight, Star, ChevronRight } from 'lucide-react'
 import PageWrapper from '../components/PageWrapper'
@@ -21,6 +22,14 @@ export default function Home() {
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl animate-pulse-slow pointer-events-none" />
         <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-accent-500/20 rounded-full blur-3xl animate-pulse-slow pointer-events-none" style={{ animationDelay: '2s' }} />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-radial from-brand-500/5 to-transparent rounded-full pointer-events-none" />
+
+        {/* 3D floating glass layers (decorative) */}
+        <div aria-hidden="true" className="scene-3d hidden lg:block absolute left-[4%] top-[28%] w-44 h-44 pointer-events-none">
+          <div className="float-3d relative w-full h-full"><div className="layer-3d" /><div className="layer-3d" /><div className="layer-3d" /></div>
+        </div>
+        <div aria-hidden="true" className="scene-3d hidden lg:block absolute right-[5%] bottom-[22%] w-36 h-36 pointer-events-none">
+          <div className="float-3d delay relative w-full h-full"><div className="layer-3d" /><div className="layer-3d" /><div className="layer-3d" /></div>
+        </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
@@ -158,10 +167,8 @@ export default function Home() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                whileHover={{ scale: 1.02 }}
-                className={`group relative rounded-2xl bg-gradient-to-br ${p.color} dark:border-white/5 border-slate-200 border overflow-hidden cursor-pointer`}
-                style={{ minHeight: 220 }}
               >
+               <TiltCard className={`group relative rounded-2xl bg-gradient-to-br ${p.color} premium-card overflow-hidden`} style={{ minHeight: 220 }}>
                 <div className="absolute inset-0 grid-pattern opacity-30" />
                 <div className="relative p-8 h-full flex flex-col justify-between">
                   <span className="inline-block px-3 py-1 rounded-full text-xs font-mono dark:bg-white/10 bg-white/60 dark:text-white text-slate-700">
@@ -174,6 +181,7 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
+               </TiltCard>
               </motion.div>
             ))}
           </div>
