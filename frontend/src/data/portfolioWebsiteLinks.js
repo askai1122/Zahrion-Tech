@@ -1,4 +1,12 @@
 export const portfolioWebsiteLinks = {
+  'Verholy Relax Park': {
+    slug: 'verholy-relax-park',
+    url: 'https://verholy.com/',
+  },
+  'Aman Resorts': {
+    slug: 'aman-resorts',
+    url: 'https://www.aman.com/',
+  },
   'Saloon Grill & Bar': {
     slug: 'saloon-grill-bar',
     url: 'https://www.thedustyknuckle.com/',

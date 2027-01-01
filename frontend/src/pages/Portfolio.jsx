@@ -11,30 +11,6 @@ import { useLang, resolveHref } from '../hooks/useLang'
 
 const projects = [
   {
-    title: 'FinTrack Dashboard',
-    tag: 'Web App',
-    desc: 'A real-time financial analytics dashboard with interactive charts, budget tracking, and multi-account management.',
-    tech: ['React', 'Node.js', 'SQLite', 'Chart.js'],
-    color: 'from-brand-500/40 to-cyan-500/25',
-    accent: 'brand',
-  },
-  {
-    title: 'ShopEase Mobile',
-    tag: 'Mobile App',
-    desc: 'A full-featured e-commerce app with cart, payments, order tracking and push notifications built with Flutter.',
-    tech: ['Flutter', 'Firebase', 'Stripe', 'REST API'],
-    color: 'from-emerald-500/40 to-teal-500/25',
-    accent: 'emerald',
-  },
-  {
-    title: 'StockPro Desktop',
-    tag: 'Desktop App',
-    desc: 'Cross-platform inventory management desktop app with barcode scanning, reports, and offline-first sync.',
-    tech: ['Electron', 'React', 'SQLite', 'Node.js'],
-    color: 'from-orange-500/40 to-yellow-500/25',
-    accent: 'orange',
-  },
-  {
     title: 'BrandWave Social',
     tag: 'Social Media',
     desc: 'Complete social media rebrand and management for a lifestyle brand — 3× engagement growth in 60 days.',
@@ -58,7 +34,22 @@ const projects = [
     color: 'from-cyan-500/40 to-brand-500/25',
     accent: 'cyan',
   },
-
+  {
+    title: 'Verholy Relax Park',
+    tag: 'Website Design',
+    desc: 'A luxury wellness resort website showcasing stays, spa experiences and guest services.',
+    tech: ['UI/UX', 'Responsive', 'Hospitality'],
+    color: 'from-emerald-500/40 to-cyan-500/25',
+    accent: 'emerald',
+  },
+  {
+    title: 'Aman Resorts',
+    tag: 'Website Design',
+    desc: 'A luxury hospitality website for discovering Aman destinations, resorts and experiences.',
+    tech: ['UI/UX', 'Responsive', 'Hospitality'],
+    color: 'from-stone-500/40 to-amber-500/25',
+    accent: 'stone',
+  },
   {
     title: 'Saloon Grill & Bar',
     tag: 'Website Design',

@@ -1,4 +1,4 @@
-// Captures home-page screenshots of the restaurant portfolio sites into public/portfolio/*.jpg
+// Captures landing-page screenshots of the portfolio websites into public/portfolio/*.jpg
 // and writes src/data/portfolioShots.json so the Portfolio page shows them.
 // Usage (on your own computer, once):   npm i -D playwright && npx playwright install chromium && node scripts/capture-portfolio.mjs
 // Then rebuild and deploy. Re-run any time a site's design changes.
@@ -6,6 +6,8 @@ import { chromium } from 'playwright'
 import { writeFileSync, mkdirSync } from 'node:fs'
 
 const sites = {
+  'verholy-relax-park': 'https://verholy.com/',
+  'aman-resorts': 'https://www.aman.com/',
   'saloon-grill-bar': 'https://www.thedustyknuckle.com/',
   'fine-dining-estate': 'https://www.addisondelmar.com/',
   'alpine-vegetarian-house': 'https://hiltl.ch/',
