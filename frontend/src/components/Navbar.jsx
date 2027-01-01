@@ -41,7 +41,6 @@ export default function Navbar() {
         className="min-h-9 px-3 py-1 flex flex-col sm:flex-row items-center justify-center gap-x-2 text-center text-[10px] sm:text-xs font-semibold dark:bg-brand-500/15 bg-brand-50 dark:text-brand-200 text-brand-700 hover:underline"
       >
         <span>{c.nav.offer}</span>
-        <span>{c.nav.offerDetails}</span>
       </Link>
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[4px] pb-[30px] flex items-center justify-between">
         {/* Logo */}

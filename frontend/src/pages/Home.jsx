@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom'
 import TiltCard from '../components/TiltCard'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, Star, ChevronRight } from 'lucide-react'
+import { ArrowRight, ExternalLink, Star, ChevronRight } from 'lucide-react'
 import PageWrapper from '../components/PageWrapper'
 import SectionHeading from '../components/SectionHeading'
 import StaticSeo from '../components/StaticSeo'
 import { icons } from '../components/icons'
 import { useLang, resolveHref } from '../hooks/useLang'
+import shots from '../data/portfolioShots.json'
+import { portfolioWebsiteLinks } from '../data/portfolioWebsiteLinks'
 
 export default function Home() {
   const { lang, c } = useLang()
@@ -165,30 +167,42 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading {...h.portfolioHeading} />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {portfolioItems.map((p, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 60, rotateX: 20, scale: 0.95, transformPerspective: 1000 }}
-                whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-              >
-               <TiltCard className={`group relative rounded-2xl bg-gradient-to-br ${p.color} premium-card overflow-hidden`} style={{ minHeight: 220 }}>
-                <div className="absolute inset-0 grid-pattern opacity-30" />
-                <div className="relative p-8 flex flex-col items-start justify-between gap-10" style={{ minHeight: 220 }}>
-                  <span className="inline-block px-3 py-1 rounded-full text-xs font-mono dark:bg-white/10 bg-white/60 dark:text-white text-slate-700">
-                    {p.tag}
-                  </span>
-                  <div>
-                    <h3 className="font-display font-bold dark:text-white text-slate-900 text-xl mb-2">{p.title}</h3>
-                    <div className="flex items-center gap-1 dark:text-brand-300 text-brand-600 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-                      {h.viewCase} <ArrowRight size={14} />
+            {portfolioItems.map((p, i) => {
+              const website = portfolioWebsiteLinks[p.title]
+              const card = (
+                <TiltCard className={`group relative rounded-2xl bg-gradient-to-br ${p.color} premium-card overflow-hidden`} style={{ minHeight: 220 }}>
+                  {website && shots[website.slug] && (
+                    <img src={`/portfolio/${website.slug}.jpg`} alt={`Website preview: ${p.title}`} width="1440" height="900" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
+                  )}
+                  <div className={`absolute inset-0 ${website ? 'bg-gradient-to-t from-black/80 via-black/25 to-black/20' : 'grid-pattern opacity-30'}`} />
+                  <div className="relative p-8 flex flex-col items-start justify-between gap-10" style={{ minHeight: 220 }}>
+                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-mono ${website ? 'bg-white/20 text-white' : 'dark:bg-white/10 bg-white/60 dark:text-white text-slate-700'}`}>
+                      {p.tag}
+                    </span>
+                    <div>
+                      <h3 className={`font-display font-bold text-xl mb-2 ${website ? 'text-white' : 'dark:text-white text-slate-900'}`}>{p.title}</h3>
+                      <div className={`flex items-center gap-1 text-sm font-medium ${website ? 'text-brand-200' : 'dark:text-brand-300 text-brand-600 opacity-0 group-hover:opacity-100'} transition-opacity`}>
+                        {website ? h.visitWebsite : h.viewCase}
+                        {website ? <ExternalLink size={14} /> : <ArrowRight size={14} />}
+                      </div>
                     </div>
                   </div>
-                </div>
-               </TiltCard>
-              </motion.div>
-            ))}
+                </TiltCard>
+              )
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 60, rotateX: 20, scale: 0.95, transformPerspective: 1000 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                >
+                  {website
+                    ? <a href={website.url} target="_blank" rel="noopener noreferrer" aria-label={`${h.visitWebsite}: ${p.title}`} className="block">{card}</a>
+                    : card}
+                </motion.div>
+              )
+            })}
           </div>
           <div className="text-center mt-10">
             <Link to={resolveHref(lang, 'portfolio')} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-brand-500 to-accent-500 text-white font-medium hover:opacity-90 transition-opacity text-sm">
