@@ -24,6 +24,8 @@ import NotFound from './pages/NotFound'
 import ServicePage from './pages/ServicePage'
 import AiPlacePage from './pages/AiPlacePage'
 import PrivacyPolicy from './pages/PrivacyPolicy'
+import SmoothScroll from './components/SmoothScroll'
+import ScrollProgress from './components/ScrollProgress'
 import LangHead from './components/LangHead'
 import LanguageDetector from './components/LanguageDetector'
 import { staticPages, servicePaths } from './i18n/routes'
@@ -46,6 +48,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col dark:bg-slate-950 bg-slate-50 transition-colors duration-300">
+      <SmoothScroll />
+      <ScrollProgress />
       <LangHead />
       <LanguageDetector />
       <Navbar />

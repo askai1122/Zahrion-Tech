@@ -7,6 +7,8 @@
 //   vercel.json                   clean URLs, no trailing slash, every 301 from src/i18n/redirects.js
 // Runs automatically before `vite build` (package.json "prebuild"). Never edit these files by hand.
 import { writeFileSync, readdirSync, unlinkSync } from 'node:fs'
+import { getPosts } from '../src/data/blogAll.js'
+import { blogPath } from '../src/i18n/routes.js'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { buildPages } from '../src/i18n/pageIndex.js'
@@ -78,6 +80,40 @@ Disallow: /api/
 Sitemap: ${SITE}/sitemap.xml
 `)
 
+// ── blog RSS feeds (discovery for feed readers, aggregators and crawlers) ──
+for (const lang of ['en', 'de']) {
+  const posts = getPosts(lang)
+  const items = posts.map(p => `    <item>
+      <title>${esc(p.title)}</title>
+      <link>${SITE}${blogPath(lang, p.slug)}</link>
+      <guid isPermaLink="true">${SITE}${blogPath(lang, p.slug)}</guid>
+      <pubDate>${new Date(p.date + 'T08:00:00Z').toUTCString()}</pubDate>
+      <description>${esc(p.description)}</description>
+    </item>`).join('\n')
+  writeFileSync(join(pub, lang === 'en' ? 'feed.xml' : 'feed-de.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+    <title>ZahrionTech ${lang === 'en' ? 'Software Development Blog' : 'Blog'}</title>
+    <link>${SITE}${lang === 'en' ? '/blog' : '/de/blog'}</link>
+    <description>${lang === 'en' ? 'Guides on software costs, AI agents, web and mobile development, and compliance.' : 'Ratgeber zu Softwareentwicklung, Kosten und Technologie.'}</description>
+    <language>${lang === 'en' ? 'en' : 'de'}</language>
+${items}
+</channel></rss>
+`)
+}
+
+// ── llms.txt (plain-language site map for AI assistants and answer engines) ──
+const enPages = pages.filter(p => p.lang === 'en' && !p.type.startsWith('ai-city') && p.type !== 'blog')
+writeFileSync(join(pub, 'llms.txt'), `# ZahrionTech
+
+> ZahrionTech is a software development company building custom software, web and mobile apps, AI agents, ecommerce and SaaS for businesses in the USA, UK and Europe.
+
+## Key pages
+${enPages.map(p => `- [${p.title}](${SITE}${p.path}): ${p.description}`).join('\n')}
+
+## Blog
+${getPosts('en').map(p => `- [${p.title}](${SITE}${blogPath('en', p.slug)}): ${p.description}`).join('\n')}
+`)
+
 // ── vercel.json ──
 // Every indexable page is prerendered to a static HTML file at build time (scripts/prerender-head.mjs),
 // and static files take precedence over rewrites. Only the client-only /admin route needs a rewrite, so every
@@ -88,6 +124,15 @@ writeFileSync(join(root, 'vercel.json'), JSON.stringify({
   trailingSlash: false,
   redirects: redirects({ withWww: process.env.SEO_WWW_REDIRECT === '1' }),
   rewrites: [{ source: '/admin', destination: '/index.html' }],
+  headers: [
+    { source: '/assets/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    { source: '/(.*)', headers: [
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+      { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+    ] },
+  ],
 }, null, 2) + '\n')
 
 const n = k => groups.get(k).length

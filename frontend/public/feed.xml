@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+    <title>ZahrionTech Software Development Blog</title>
+    <link>https://zahriontech.com/blog</link>
+    <description>Guides on software costs, AI agents, web and mobile development, and compliance.</description>
+    <language>en</language>
+    <item>
+      <title>The EU AI Act for Businesses Building AI Agents: What to Know in 2026</title>
+      <link>https://zahriontech.com/blog/eu-ai-act-for-ai-agents</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/eu-ai-act-for-ai-agents</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Building a chatbot or AI agent for EU users? Understand the EU AI Act risk categories, transparency duties and the delayed high-risk timeline, and how to design for them.</description>
+    </item>
+    <item>
+      <title>The European Accessibility Act: What It Means for Your Website, App or Online Shop</title>
+      <link>https://zahriontech.com/blog/european-accessibility-act-software-guide</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/european-accessibility-act-software-guide</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>The European Accessibility Act has applied since June 2025. See who is covered, what standards apply and how to make your website, app or online store accessible.</description>
+    </item>
+    <item>
+      <title>Outsourcing Software Development Under GDPR and UK GDPR: A Checklist for EU and UK Companies</title>
+      <link>https://zahriontech.com/blog/outsourcing-software-development-gdpr-checklist</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/outsourcing-software-development-gdpr-checklist</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Outsourcing development while handling personal data? Use this GDPR and UK GDPR checklist covering processor agreements, data transfers, access control and breaches.</description>
+    </item>
+    <item>
+      <title>Next.js SEO: Why Server Rendering Matters for Business Websites</title>
+      <link>https://zahriontech.com/blog/nextjs-seo-for-business-websites</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/nextjs-seo-for-business-websites</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>A client-side React site can struggle to get indexed. Learn how Next.js server rendering, static generation and good technical SEO help business sites rank.</description>
+    </item>
+    <item>
+      <title>Electron vs Tauri vs Web App: How to Choose for Desktop Software</title>
+      <link>https://zahriontech.com/blog/electron-vs-tauri-vs-web-app</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/electron-vs-tauri-vs-web-app</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Should your product be an Electron app, a Tauri app or a web app? Compare offline use, hardware access, size, security and maintenance to choose the right approach.</description>
+    </item>
+    <item>
+      <title>Legacy Software Modernization: Should You Rewrite, Refactor or Replace?</title>
+      <link>https://zahriontech.com/blog/legacy-software-modernization</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/legacy-software-modernization</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Legacy software slowing you down? Compare rewrite, refactor, re-platform and replace options, and learn how to modernise step by step without stopping your business.</description>
+    </item>
+    <item>
+      <title>How to Choose a Software Development Company: 12 Questions to Ask Before You Sign</title>
+      <link>https://zahriontech.com/blog/how-to-choose-a-software-development-company</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/how-to-choose-a-software-development-company</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Choosing a software development company? Use these 12 questions on process, ownership, pricing, communication and security to separate strong partners from risky ones.</description>
+    </item>
+    <item>
+      <title>Offshore vs Nearshore vs Onshore Software Development: Cost, Time Zones and Risk</title>
+      <link>https://zahriontech.com/blog/offshore-vs-nearshore-vs-onshore-development</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/offshore-vs-nearshore-vs-onshore-development</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Onshore, nearshore or offshore development? Compare cost, time-zone overlap, communication and risk to choose the right outsourcing model for your project.</description>
+    </item>
+    <item>
+      <title>Dedicated Development Team vs Freelancers vs In-House Developers</title>
+      <link>https://zahriontech.com/blog/dedicated-team-vs-freelancers-vs-in-house</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/dedicated-team-vs-freelancers-vs-in-house</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Compare a dedicated development team, freelancers and in-house developers on cost, speed, control and risk, and learn which model fits your project.</description>
+    </item>
+    <item>
+      <title>Flutter vs React Native in 2026: Which Should You Choose for Your App?</title>
+      <link>https://zahriontech.com/blog/flutter-vs-react-native</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/flutter-vs-react-native</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Flutter or React Native? Compare performance, UI control, hiring, cost and code sharing, and see which fits your product and team in 2026.</description>
+    </item>
+    <item>
+      <title>Ecommerce Development Cost: Shopify vs a Custom Online Store</title>
+      <link>https://zahriontech.com/blog/ecommerce-development-cost-shopify-vs-custom</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/ecommerce-development-cost-shopify-vs-custom</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Compare Shopify-style platforms with a custom ecommerce build: what each costs over time, where custom pays off and how to decide for your business.</description>
+    </item>
+    <item>
+      <title>How to Build an AI Agent for Your Business: A 7-Step Practical Guide</title>
+      <link>https://zahriontech.com/blog/how-to-build-an-ai-agent-for-business</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/how-to-build-an-ai-agent-for-business</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>A practical guide to building a business AI agent: choose the use case, define tools and guardrails, connect your data, test with real cases and monitor in production.</description>
+    </item>
+    <item>
+      <title>AI Agent vs Chatbot: What Is the Difference and Which Does Your Business Need?</title>
+      <link>https://zahriontech.com/blog/ai-agent-vs-chatbot</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/ai-agent-vs-chatbot</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>AI agent or chatbot? Learn how they differ, where each one fits, what they cost to build and how to decide based on the tasks you want automated.</description>
+    </item>
+    <item>
+      <title>How Much Does MVP Development Cost in 2026?</title>
+      <link>https://zahriontech.com/blog/mvp-development-cost</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/mvp-development-cost</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>MVP development cost depends on scope, platform and team. See typical 2026 ranges, what drives the price and how to cut cost without building the wrong product.</description>
+    </item>
+    <item>
+      <title>AI Calling Agents for Real Estate: Never Lose a Lead to Voicemail</title>
+      <link>https://zahriontech.com/blog/ai-calling-agent-for-real-estate</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/ai-calling-agent-for-real-estate</guid>
+      <pubDate>Sun, 18 Oct 2026 08:00:00 GMT</pubDate>
+      <description>Property enquiries are time-sensitive. Learn how an AI calling agent answers listing calls, qualifies buyers and tenants and books viewings.</description>
+    </item>
+    <item>
+      <title>AI Calling Agents for Plumbers, Electricians and Home Service Businesses</title>
+      <link>https://zahriontech.com/blog/ai-calling-agent-for-trades-and-home-services</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/ai-calling-agent-for-trades-and-home-services</guid>
+      <pubDate>Sun, 18 Oct 2026 08:00:00 GMT</pubDate>
+      <description>Tradespeople cannot answer the phone on a job. See how an AI calling agent triages call-outs, books visits and takes after-hours messages.</description>
+    </item>
+    <item>
+      <title>How Clinics and Practices Use an AI Calling Agent for Appointments</title>
+      <link>https://zahriontech.com/blog/ai-calling-agent-for-clinics</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/ai-calling-agent-for-clinics</guid>
+      <pubDate>Sun, 18 Oct 2026 08:00:00 GMT</pubDate>
+      <description>Clinics lose time and patients to missed scheduling calls. See how an AI calling agent books, confirms and reschedules appointments and when it must hand over.</description>
+    </item>
+    <item>
+      <title>AI Calling Agent vs. IVR: What Is the Difference and Which Do You Need?</title>
+      <link>https://zahriontech.com/blog/ai-calling-agent-vs-ivr</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/ai-calling-agent-vs-ivr</guid>
+      <pubDate>Sun, 18 Oct 2026 08:00:00 GMT</pubDate>
+      <description>IVR menus route callers with button presses; AI calling agents understand speech and complete tasks. Compare both on experience, setup, flexibility and limits.</description>
+    </item>
+    <item>
+      <title>AI Calling Agents in Australia: Do Not Call Register and ACMA Rules</title>
+      <link>https://zahriontech.com/blog/ai-calling-agent-australia-do-not-call-register</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/ai-calling-agent-australia-do-not-call-register</guid>
+      <pubDate>Sun, 18 Oct 2026 08:00:00 GMT</pubDate>
+      <description>What Australian businesses should know about the Do Not Call Register, calling hours, the Privacy Act and ACMA before deploying an AI calling agent.</description>
+    </item>
+    <item>
+      <title>AI Calling Agents in Canada: CRTC Rules, the DNCL and CASL</title>
+      <link>https://zahriontech.com/blog/ai-calling-agent-canada-crtc-casl</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/ai-calling-agent-canada-crtc-casl</guid>
+      <pubDate>Sun, 18 Oct 2026 08:00:00 GMT</pubDate>
+      <description>An overview of Canadian rules that affect AI calling agents: CRTC telemarketing rules, the National Do Not Call List, CASL and privacy law, including Quebec.</description>
+    </item>
+    <item>
+      <title>AI Calling Agents in the UK: PECR, TPS and Ofcom Rules Explained</title>
+      <link>https://zahriontech.com/blog/ai-calling-agent-uk-pecr-ofcom</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/ai-calling-agent-uk-pecr-ofcom</guid>
+      <pubDate>Sun, 18 Oct 2026 08:00:00 GMT</pubDate>
+      <description>What UK businesses should know about PECR, TPS screening, Ofcom’s abandoned-call rules and UK GDPR before using an AI calling agent.</description>
+    </item>
+    <item>
+      <title>AI Voice Agents in the USA: What the TCPA Means for Your Calls</title>
+      <link>https://zahriontech.com/blog/ai-voice-agent-tcpa-compliance-usa</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/ai-voice-agent-tcpa-compliance-usa</guid>
+      <pubDate>Sun, 18 Oct 2026 08:00:00 GMT</pubDate>
+      <description>A plain-English overview of how the TCPA, the FCC’s ruling on AI voices, Do Not Call rules and state recording laws affect AI calling agents in the United States.</description>
+    </item>
+    <item>
+      <title>AI Appointment Booking by Phone: How to Fill Your Calendar Automatically</title>
+      <link>https://zahriontech.com/blog/ai-appointment-booking-by-phone</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/ai-appointment-booking-by-phone</guid>
+      <pubDate>Sun, 18 Oct 2026 08:00:00 GMT</pubDate>
+      <description>How an AI agent books, confirms and reschedules appointments by phone for clinics, salons, trades and offices, and what to set up so it works reliably.</description>
+    </item>
+    <item>
+      <title>How Much Does an AI Calling Agent Cost? The Real Cost Drivers</title>
+      <link>https://zahriontech.com/blog/ai-calling-agent-cost</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/ai-calling-agent-cost</guid>
+      <pubDate>Sun, 18 Oct 2026 08:00:00 GMT</pubDate>
+      <description>What determines the cost of an AI calling agent: build scope, integrations, telephony and AI usage, languages and compliance. How to keep it predictable.</description>
+    </item>
+    <item>
+      <title>AI Receptionist vs. Human Answering Service: Which Fits Your Business?</title>
+      <link>https://zahriontech.com/blog/ai-receptionist-vs-answering-service</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/ai-receptionist-vs-answering-service</guid>
+      <pubDate>Sun, 18 Oct 2026 08:00:00 GMT</pubDate>
+      <description>Compare an AI receptionist with a human answering service on availability, consistency, cost structure and handling of complex calls, and decide what fits you.</description>
+    </item>
+    <item>
+      <title>What Is an AI Calling Agent and How Does It Work?</title>
+      <link>https://zahriontech.com/blog/what-is-an-ai-calling-agent</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/what-is-an-ai-calling-agent</guid>
+      <pubDate>Sun, 18 Oct 2026 08:00:00 GMT</pubDate>
+      <description>An AI calling agent answers and makes phone calls in natural speech, books appointments and updates your CRM. Here is how the technology works and where it fits.</description>
+    </item>
+    <item>
+      <title>SaaS MVP Development: From Idea to First Release</title>
+      <link>https://zahriontech.com/blog/saas-mvp-development</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/saas-mvp-development</guid>
+      <pubDate>Tue, 06 Oct 2026 08:00:00 GMT</pubDate>
+      <description>SaaS MVP development explained: what belongs in a minimum viable product, which architecture decisions matter early and how an MVP grows into a SaaS product.</description>
+    </item>
+    <item>
+      <title>Mobile App Development: Cost, Process and Choosing the Right Technology</title>
+      <link>https://zahriontech.com/blog/mobile-app-development-cost-process</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/mobile-app-development-cost-process</guid>
+      <pubDate>Tue, 06 Oct 2026 08:00:00 GMT</pubDate>
+      <description>What drives the cost of a mobile app, how development runs and when cross-platform with Flutter or React Native is the right choice.</description>
+    </item>
+    <item>
+      <title>Custom CRM Development: When Building Your Own CRM Makes Sense</title>
+      <link>https://zahriontech.com/blog/custom-crm-development</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/custom-crm-development</guid>
+      <pubDate>Tue, 06 Oct 2026 08:00:00 GMT</pubDate>
+      <description>Build a custom CRM or use an off-the-shelf one? Features, decision criteria and how a custom CRM project runs.</description>
+    </item>
+    <item>
+      <title>The Software Development Process: Steps, Costs and What to Expect</title>
+      <link>https://zahriontech.com/blog/software-development-process</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/software-development-process</guid>
+      <pubDate>Tue, 06 Oct 2026 08:00:00 GMT</pubDate>
+      <description>How a software project runs from requirements to launch, what drives cost, and what to look for when choosing a software development company.</description>
+    </item>
+    <item>
+      <title>Custom vs. Off-the-Shelf Software: What Is Right for Your Business?</title>
+      <link>https://zahriontech.com/blog/custom-vs-off-the-shelf-software</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/custom-vs-off-the-shelf-software</guid>
+      <pubDate>Tue, 06 Oct 2026 08:00:00 GMT</pubDate>
+      <description>Custom software or off-the-shelf? Pros, cons, decision criteria and the cases where a tailored solution genuinely pays off.</description>
+    </item>
+    <item>
+      <title>How Much Does Custom Software Development Cost? The Real Cost Drivers</title>
+      <link>https://zahriontech.com/blog/custom-software-development-cost</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/custom-software-development-cost</guid>
+      <pubDate>Tue, 06 Oct 2026 08:00:00 GMT</pubDate>
+      <description>What does custom software cost? The factors that drive the price, how fixed-price and milestone billing differ, and how to keep your budget predictable.</description>
+    </item>
+    <item>
+      <title>How Much Does Custom POS Software Actually Cost in 2026?</title>
+      <link>https://zahriontech.com/blog/custom-pos-software-cost-2026</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/custom-pos-software-cost-2026</guid>
+      <pubDate>Wed, 02 Sep 2026 08:00:00 GMT</pubDate>
+      <description>A realistic cost breakdown for custom point-of-sale software — development, integrations, and what off-the-shelf platforms don’t tell you about long-term fees.</description>
+    </item>
+    <item>
+      <title>Custom CMS vs. WordPress: When Off-the-Shelf Stops Working</title>
+      <link>https://zahriontech.com/blog/custom-cms-vs-wordpress</link>
+      <guid isPermaLink="true">https://zahriontech.com/blog/custom-cms-vs-wordpress</guid>
+      <pubDate>Fri, 14 Aug 2026 08:00:00 GMT</pubDate>
+      <description>WordPress is the right choice for most sites — until it isn’t. Here’s how to tell which side of that line your business is on.</description>
+    </item>
+</channel></rss>

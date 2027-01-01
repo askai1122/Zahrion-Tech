@@ -11,8 +11,8 @@ export default function SectionHeading({ tag, title, highlight, subtitle }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 40, rotateX: 25, transformPerspective: 900 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
       className="text-center mb-16"

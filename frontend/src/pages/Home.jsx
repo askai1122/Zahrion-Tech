@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import TiltCard from '../components/TiltCard'
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, Star, ChevronRight } from 'lucide-react'
 import PageWrapper from '../components/PageWrapper'
 import SectionHeading from '../components/SectionHeading'
@@ -12,6 +12,11 @@ export default function Home() {
   const { lang, c } = useLang()
   const h = c.home
   const { stats, services, testimonials, portfolioItems } = h
+  const { scrollY } = useScroll()
+  const layerY1 = useTransform(scrollY, [0, 900], [0, -180])
+  const layerY2 = useTransform(scrollY, [0, 900], [0, 220])
+  const layerR = useTransform(scrollY, [0, 900], [0, 25])
+  const layerR2 = useTransform(scrollY, [0, 900], [0, -30])
   return (
     <PageWrapper>
       <StaticSeo pageKey="home" />
@@ -24,12 +29,12 @@ export default function Home() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-radial from-brand-500/5 to-transparent rounded-full pointer-events-none" />
 
         {/* 3D floating glass layers (decorative) */}
-        <div aria-hidden="true" className="scene-3d hidden lg:block absolute left-[4%] top-[28%] w-44 h-44 pointer-events-none">
+        <motion.div aria-hidden="true" style={{ y: layerY1, rotate: layerR }} className="scene-3d hidden lg:block absolute left-[4%] top-[28%] w-44 h-44 pointer-events-none">
           <div className="float-3d relative w-full h-full"><div className="layer-3d" /><div className="layer-3d" /><div className="layer-3d" /></div>
-        </div>
-        <div aria-hidden="true" className="scene-3d hidden lg:block absolute right-[5%] bottom-[22%] w-36 h-36 pointer-events-none">
+        </motion.div>
+        <motion.div aria-hidden="true" style={{ y: layerY2, rotate: layerR2 }} className="scene-3d hidden lg:block absolute right-[5%] bottom-[22%] w-36 h-36 pointer-events-none">
           <div className="float-3d delay relative w-full h-full"><div className="layer-3d" /><div className="layer-3d" /><div className="layer-3d" /></div>
-        </div>
+        </motion.div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
@@ -125,8 +130,8 @@ export default function Home() {
               const card = (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 60, rotateX: 20, scale: 0.95, transformPerspective: 1000 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 whileHover={{ y: -4 }}
@@ -163,14 +168,14 @@ export default function Home() {
             {portfolioItems.map((p, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 60, rotateX: 20, scale: 0.95, transformPerspective: 1000 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
               >
                <TiltCard className={`group relative rounded-2xl bg-gradient-to-br ${p.color} premium-card overflow-hidden`} style={{ minHeight: 220 }}>
                 <div className="absolute inset-0 grid-pattern opacity-30" />
-                <div className="relative p-8 h-full flex flex-col justify-between">
+                <div className="relative p-8 flex flex-col items-start justify-between gap-10" style={{ minHeight: 220 }}>
                   <span className="inline-block px-3 py-1 rounded-full text-xs font-mono dark:bg-white/10 bg-white/60 dark:text-white text-slate-700">
                     {p.tag}
                   </span>
@@ -201,8 +206,8 @@ export default function Home() {
             {testimonials.map((t, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 60, rotateX: 20, scale: 0.95, transformPerspective: 1000 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="glass rounded-2xl p-6"
