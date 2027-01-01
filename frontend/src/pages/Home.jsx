@@ -202,7 +202,7 @@ export default function Home() {
       <section className="py-24 dark:bg-slate-900/50 bg-slate-100/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading {...h.testimonialsHeading} />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {testimonials.map((t, i) => (
               <motion.div
                 key={i}

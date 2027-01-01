@@ -15,6 +15,8 @@ export const ui = {
         { key: 'contact', label: 'Contact' },
       ],
       cta: 'Get Started',
+      offer: 'Limited-time: Website or app for $500 / €500',
+      offerDetails: 'Frontend-only option available',
       switchLabel: 'Deutsch',
       switchAria: 'Auf Deutsch lesen',
     },
@@ -115,7 +117,6 @@ export const ui = {
       testimonialsHeading: { tag: 'Testimonials', title: 'What Clients', highlight: 'Say About Us' },
       testimonials: [
         { name: 'Sarah Mitchell', role: 'CEO, LaunchPad Co.', text: 'ZahrionTech delivered our platform in record time. The code quality and attention to detail were exceptional.', rating: 5 },
-        { name: 'Ahmed Raza', role: 'Founder, TechVenture PK', text: 'They built our mobile app from scratch. Smooth, fast, beautiful — our users love it. Highly recommended.', rating: 5 },
         { name: 'Elena Torres', role: 'Marketing Director, BrandWave', text: 'Our social media engagement tripled in 3 months. The team truly understands digital growth.', rating: 5 },
       ],
       cta: { pre: 'Ready to Build Something', highlight: ' Amazing?', text: "Let's turn your idea into a world-class product. Get a free consultation today.", button: "Let's Talk" },
@@ -157,6 +158,7 @@ export const ui = {
     },
     portfolioPage: {
       tag: 'Our Work',
+      visit: 'Visit website',
       h1: ['Featured ', 'Projects'],
       sub: 'Real products shipped for real clients — from startups to established businesses.',
       categories: [['All', 'All'], ['Web App', 'Web App'], ['Mobile App', 'Mobile App'], ['Desktop App', 'Desktop App'], ['Website Design', 'Website Design'], ['Social Media', 'Social Media']],
@@ -264,6 +266,8 @@ export const ui = {
         { key: 'contact', label: 'Kontakt' },
       ],
       cta: 'Projekt starten',
+      offer: 'Zeitlich begrenzt: Website oder App für 500 $ / 500 €',
+      offerDetails: 'Auch nur Frontend möglich',
       switchLabel: 'English',
       switchAria: 'Read in English',
     },
@@ -351,7 +355,6 @@ export const ui = {
       testimonialsHeading: { tag: 'Kundenstimmen', title: 'Das sagen', highlight: 'unsere Kunden' },
       testimonials: [
         { name: 'Sarah Mitchell', role: 'CEO, LaunchPad Co.', text: 'ZahrionTech hat unsere Plattform in Rekordzeit geliefert. Codequalität und Liebe zum Detail waren hervorragend.', rating: 5 },
-        { name: 'Ahmed Raza', role: 'Gründer, TechVenture PK', text: 'Sie haben unsere Mobile App von Grund auf entwickelt. Reibungslos, schnell, schön – unsere Nutzer lieben sie. Absolut empfehlenswert.', rating: 5 },
         { name: 'Elena Torres', role: 'Leitung Marketing, BrandWave', text: 'Unsere Interaktionen auf Social Media haben sich in drei Monaten verdreifacht. Das Team versteht digitales Wachstum wirklich.', rating: 5 },
       ],
       cta: { pre: 'Bereit für Ihr nächstes', highlight: ' Softwareprojekt?', text: 'Lassen Sie uns Ihre Idee in ein starkes Produkt verwandeln. Vereinbaren Sie jetzt ein kostenloses Erstgespräch.', button: 'Projekt besprechen' },
@@ -394,6 +397,7 @@ export const ui = {
     },
     portfolioPage: {
       tag: 'Unsere Arbeit',
+      visit: 'Website besuchen',
       h1: ['Ausgewählte ', 'Projekte'],
       sub: 'Echte Produkte für echte Kunden – von Startups bis zu etablierten Unternehmen.',
       categories: [['All', 'Alle'], ['Web App', 'Web-App'], ['Mobile App', 'Mobile App'], ['Desktop App', 'Desktop-App'], ['Website Design', 'Website-Design'], ['Social Media', 'Social Media']],

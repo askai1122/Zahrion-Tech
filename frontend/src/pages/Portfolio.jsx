@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, UtensilsCrossed } from 'lucide-react'
+import { ArrowRight, ExternalLink, UtensilsCrossed } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import TiltCard from '../components/TiltCard'
+import shots from '../data/portfolioShots.json'
 import PageWrapper from '../components/PageWrapper'
 import StaticSeo from '../components/StaticSeo'
 import { useLang, resolveHref } from '../hooks/useLang'
@@ -59,6 +60,8 @@ const projects = [
 
   {
     title: 'Saloon Grill & Bar',
+    slug: 'saloon-grill-bar',
+    url: 'https://www.thedustyknuckle.com/',
     tag: 'Website Design',
     desc: 'Brand-led website design for a american saloon-style grill and bar: menu, gallery and booking-focused layout.',
     tech: ['UI/UX', 'Responsive', 'Brand-led', 'Booking UX'],
@@ -68,6 +71,8 @@ const projects = [
   },
   {
     title: 'Fine Dining Estate',
+    slug: 'fine-dining-estate',
+    url: 'https://www.addisondelmar.com/',
     tag: 'Website Design',
     desc: 'Brand-led website design for a fine dining restaurant on a resort estate: menu, gallery and booking-focused layout.',
     tech: ['UI/UX', 'Responsive', 'Brand-led', 'Booking UX'],
@@ -77,6 +82,8 @@ const projects = [
   },
   {
     title: 'Alpine Vegetarian House',
+    slug: 'alpine-vegetarian-house',
+    url: 'https://hiltl.ch/',
     tag: 'Website Design',
     desc: 'Brand-led website design for a long-established vegetarian restaurant group: menu, gallery and booking-focused layout.',
     tech: ['UI/UX', 'Responsive', 'Brand-led', 'Booking UX'],
@@ -86,6 +93,8 @@ const projects = [
   },
   {
     title: 'Restobar & Lounge',
+    slug: 'restobar-lounge',
+    url: 'https://www.rukarestobar.com/',
     tag: 'Website Design',
     desc: 'Brand-led website design for a modern restobar and lounge: menu, gallery and booking-focused layout.',
     tech: ['UI/UX', 'Responsive', 'Brand-led', 'Booking UX'],
@@ -95,6 +104,8 @@ const projects = [
   },
   {
     title: 'Nordic Tasting Kitchen',
+    slug: 'nordic-tasting-kitchen',
+    url: 'https://noma.dk/',
     tag: 'Website Design',
     desc: 'Brand-led website design for a nordic tasting-menu restaurant: menu, gallery and booking-focused layout.',
     tech: ['UI/UX', 'Responsive', 'Brand-led', 'Booking UX'],
@@ -104,6 +115,8 @@ const projects = [
   },
   {
     title: 'Street Food Eatery',
+    slug: 'street-food-eatery',
+    url: 'https://baolondon.com/',
     tag: 'Website Design',
     desc: 'Brand-led website design for a casual street-food eatery with several locations: menu, gallery and booking-focused layout.',
     tech: ['UI/UX', 'Responsive', 'Brand-led', 'Booking UX'],
@@ -113,6 +126,8 @@ const projects = [
   },
   {
     title: 'Heritage Café Collective',
+    slug: 'heritage-cafe-collective',
+    url: 'https://www.dishoom.com/',
     tag: 'Website Design',
     desc: 'Brand-led website design for a multi-location café and restaurant group: menu, gallery and booking-focused layout.',
     tech: ['UI/UX', 'Responsive', 'Brand-led', 'Booking UX'],
@@ -193,7 +208,10 @@ export default function Portfolio() {
                   <TiltCard className="premium-card rounded-2xl overflow-hidden h-full">
                   {/* Card top */}
                   <div className={`relative h-44 bg-gradient-to-br ${p.color} grid-pattern`} style={{ transformStyle: "preserve-3d" }}>
-                    <div className="absolute inset-0 flex items-center justify-center">
+                    {p.slug && shots[p.slug] && (
+                      <img src={`/portfolio/${p.slug}.jpg`} alt={`Homepage of the ${p.title} website design`} width="1440" height="900" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
+                    )}
+                    <div className={`absolute inset-0 flex items-center justify-center ${p.slug && shots[p.slug] ? 'hidden' : ''}`}>
                       {p.icon === 'utensils' && <UtensilsCrossed size={30} className="absolute right-5 bottom-4 opacity-40 dark:text-white text-slate-700" />}
                       <span className="font-display font-black text-4xl dark:text-white/10 text-slate-900/10 select-none">
                         {p.title.split(' ')[0]}
@@ -210,6 +228,11 @@ export default function Portfolio() {
                   <div className="p-6">
                     <h3 className="font-display font-bold dark:text-white text-slate-900 text-lg mb-2">{p.title}</h3>
                     <p className="dark:text-slate-400 text-slate-600 text-sm leading-relaxed mb-4">{pp.projects[p.title] || p.desc}</p>
+                    {p.url && (
+                      <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium dark:text-brand-300 text-brand-600 hover:underline mb-4">
+                        {pp.visit || 'Visit website'} <ExternalLink size={14} />
+                      </a>
+                    )}
                     <div className="flex flex-wrap gap-2">
                       {p.tech.map(t => (
                         <span key={t} className="px-2 py-1 rounded-md text-xs font-mono dark:bg-white/5 bg-slate-100 dark:text-slate-400 text-slate-500">
