@@ -1,0 +1,37 @@
+@font-face { font-family: 'ZT Text'; src: url('/fonts/inter-400.woff') format('woff'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'ZT Text'; src: url('/fonts/inter-600.woff') format('woff'); font-weight: 501 900; font-display: swap; }
+@font-face { font-family: 'ZT Display'; src: url('/fonts/inter-display-800.woff') format('woff'); font-weight: 100 900; font-display: swap; }
+
+.fs-wrap { max-width: 82rem; margin-inline: auto; padding: 7rem clamp(1rem, 3vw, 2rem); font-family: 'ZT Text', system-ui, sans-serif; }
+.fs-title { font: 800 clamp(2.4rem, 6.4vw, 6rem)/.98 'ZT Display', sans-serif; letter-spacing: -.055em; max-width: 14ch; }
+.fs-lead { max-width: 34rem; margin: 1.5rem 0 3.5rem; font-size: 1.1rem; }
+.fs-more { text-align: center; margin-top: 3.5rem; }
+.fs-btn { display: inline-flex; padding: 1rem 1.9rem; border-radius: 999px; font-weight: 700; font-size: .95rem; color: #0b1327;
+  background: linear-gradient(180deg, #fff, #c9d2e6); box-shadow: inset 0 -2px 0 rgba(11,19,39,.18), 0 5px 0 #6f7a94, 0 22px 34px -16px rgba(0,0,0,.65); transition: transform .2s; }
+.fs-btn:hover { transform: translateY(-2px); }
+html:not(.dark) .fs-btn { color: #fff; background: linear-gradient(180deg, #24489a, #0b1327); box-shadow: 0 5px 0 #060b19, 0 22px 34px -18px rgba(11,19,39,.7); }
+.fs-badge { display: inline-block; padding: 2px 10px; border-radius: 99px; border: 1px solid rgba(243,227,189,.55); color: #f3e3bd; font-weight: 600; font-size: .85rem; }
+
+.fs-panel { position: sticky; display: grid; gap: 2rem; overflow: hidden; margin-bottom: 14vh; border-radius: 36px; color: #fff;
+  padding: clamp(1.5rem, 4vw, 3.5rem); min-height: 540px; border: 1px solid rgba(255,255,255,.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 -20px 60px -20px rgba(0,0,0,.7); }
+@media (min-width: 900px) { .fs-panel { grid-template-columns: .8fr 1.2fr; align-items: center; } }
+.fs-panel-0 { background: linear-gradient(135deg, #2552b8, #0b1740 75%); }
+.fs-panel-1 { background: linear-gradient(135deg, #0f8581, #062a33 75%); }
+.fs-panel-2 { background: linear-gradient(135deg, #8a6a2f, #17110a 75%); }
+.fs-panel-3 { background: linear-gradient(135deg, #3b4566, #0a0f1f 75%); }
+.fs-panel h3 { font: 800 clamp(2rem, 4vw, 3.6rem)/1 'ZT Display', sans-serif; letter-spacing: -.045em; margin-bottom: 1.2rem; }
+.fs-panel p { opacity: .82; line-height: 1.7; margin-bottom: 1.5rem; max-width: 26rem; }
+.fs-art { perspective: 1400px; display: flex; justify-content: center; }
+.fs-art > div { width: 100%; max-width: 680px; transform: rotateY(-18deg) rotateX(8deg); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.fs-panel:hover .fs-art > div { transform: rotateY(-4deg) rotateX(2deg); }
+
+
+@media (prefers-reduced-motion: reduce) { .fs-panel { position: relative; top: 0 !important; } }
+@media (max-width: 899px) { .fs-panel { position: relative; top: 0 !important; margin-bottom: 1.5rem; min-height: 0; } }
+html:not(.dark) .fs-panel { box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 -12px 34px -20px rgba(10,18,48,.4); }
+.fs-window { border-radius: 14px; overflow: hidden; background: #0d1631; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 34px 60px -24px rgba(0,0,0,.75); }
+.fs-bar { display: flex; gap: 5px; padding: 10px 12px; background: #162040; }
+.fs-bar i { width: 8px; height: 8px; border-radius: 50%; background: #6f7a94; }
+.fs-window img { display: block; width: 100%; height: auto; }
+.fs-link { display: block; width: fit-content; margin-top: 1.25rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
