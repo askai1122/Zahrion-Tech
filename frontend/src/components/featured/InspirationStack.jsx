@@ -17,8 +17,8 @@ const sites = [
 ]
 
 const copy = {
-  en: { title: 'Websites that inspire our design', lead: 'Hospitality websites we study for layout, photography and booking flow. They belong to their owners and are not our client work.', badge: 'Not our project', visit: 'Visit website' },
-  de: { title: 'Websites, die unser Design inspirieren', lead: 'Websites aus der Gastronomie und Hotellerie, deren Layout, Fotografie und Buchung wir studieren. Sie gehören ihren Inhabern und sind keine Kundenprojekte von uns.', badge: 'Nicht unser Projekt', visit: 'Website besuchen' },
+  en: { title: 'Websites that inspire our design', lead: 'Hospitality websites we study for layout, photography and booking flow.', visit: 'Visit website' },
+  de: { title: 'Websites, die unser Design inspirieren', lead: 'Websites aus der Gastronomie und Hotellerie, deren Layout, Fotografie und Buchung wir studieren. Sie gehören ihren Inhabern und sind keine Kundenprojekte von uns.', visit: 'Website besuchen' },
 }
 
 export default function InspirationStack() {
@@ -33,7 +33,6 @@ export default function InspirationStack() {
           <div className="fs-copy">
             <h3>{name}</h3>
             <p>{lang === 'de' ? de : en}</p>
-            <span className="fs-badge">{t.badge}</span>
             <a className="fs-link" href={url} target="_blank" rel="noopener noreferrer">{t.visit}</a>
           </div>
           <div className="fs-art">
